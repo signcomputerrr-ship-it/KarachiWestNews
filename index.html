@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karachi West News - Local Updates, Alerts &amp; Breaking News</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f4f6f9; color: #212529; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #b71c1c, #d32f2f); color: white; padding: 25px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        header h1 { font-size: 2.2rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+        header p { font-size: 1rem; opacity: 0.92; margin-bottom: 18px; }
+        .wa-btn { display: inline-block; background: #25D366; color: #ffffff; padding: 12px 26px; border-radius: 30px; font-weight: bold; text-decoration: none; font-size: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s; }
+        .wa-btn:hover { transform: scale(1.04); }
+        .ticker-bar { background: #212121; color: #fff; padding: 10px 15px; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+        .ticker-tag { background: #ffca28; color: #000; font-weight: bold; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; white-space: nowrap; }
+        .container { max-width: 1050px; margin: 30px auto; padding: 0 20px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d32f2f; padding-bottom: 8px; margin-bottom: 22px; }
+        .section-header h2 { color: #b71c1c; font-size: 1.4rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.07); display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { font-size: 1.1rem; color: #1a237e; margin-bottom: 10px; }
+        .card p { font-size: 0.9rem; color: #546e7a; margin-bottom: 15px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #78909c; border-top: 1px solid #eceff1; padding-top: 10px; }
+        .read-btn { color: #d32f2f; font-weight: bold; text-decoration: none; }
+        .promo-banner { background: linear-gradient(135deg, #0d47a1, #1976d2); color: white; padding: 22px; border-radius: 12px; margin-top: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .promo-btn { background: #ffca28; color: #000; padding: 10px 20px; border-radius: 8px; font-weight: bold; text-decoration: none; }
+        footer { text-align: center; padding: 25px; background: #263238; color: #cfd8dc; margin-top: 45px; font-size: 0.9rem; }
+        footer a { color: #25D366; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Karachi West News</h1>
+    <p>Orangi Town, SITE, Baldia Town, Keamari &amp; Karachi Live Updates</p>
+    <a href="https://whatsapp.com/channel/0029VbEuQaR7NoZuueqDN52d" target="_blank" class="wa-btn">Join Our WhatsApp News Channel</a>
+</header>
+
+<div class="ticker-bar">
+    <span class="ticker-tag">BREAKING</span>
+    <marquee behavior="scroll" direction="left">Welcome to Karachi West News! Join our official WhatsApp Channel for instant K-Electric, Water, Gas, Traffic, and local community alerts.</marquee>
+</div>
+
+<div class="container">
+    <div class="section-header">
+        <h2>Latest Karachi &amp; Local News (Auto-Updated)</h2>
+        <span id="lastUpdated" style="font-size: 0.85rem; color: #607d8b;">Loading live feed...</span>
+    </div>
+
+    <div id="newsGrid" class="grid">
+        <div class="card"><h3>Loading Latest Headlines...</h3><p>Fetching fresh local updates from Karachi...</p></div>
+    </div>
+
+    <div class="promo-banner">
+        <div>
+            <h3 style="margin-bottom:4px;">Phone ya Laptop Slow Hai?</h3>
+            <p style="font-size:0.95rem; opacity:0.9;">Download our free, lightweight Smart Cleaner App for Android &amp; Windows PC!</p>
+        </div>
+        <a href="https://signcomputerrr-ship-it.github.io/SmartCleaner/" target="_blank" class="promo-btn">Free Download</a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Karachi West News | <a href="https://whatsapp.com/channel/0029VbEuQaR7NoZuueqDN52d" target="_blank">Follow on WhatsApp</a></p>
+</footer>
+
+<script>
+    async function loadNews() {
+        try {
+            const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%https://google.com%2Frss%2Fsearch%3Fq%3DKarachi%2BWest%2BOR%2BKarachi%26hl%3Den-PK%26gl%3DPK%26ceid%3DPK%3Aen");
+            const data = await res.json();
+            const grid = document.getElementById("newsGrid");
+            if (data.status === "ok" && data.items.length > 0) {
+                grid.innerHTML = "";
+                data.items.slice(0, 12).forEach(item => {
+                    const date = new Date(item.pubDate).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
+                    const cleanDesc = item.description.replace(/<[^>]*>?/gm, '').substring(0, 120) + "...";
+                    grid.innerHTML += \
+                        <div class="card">
+                            <div>
+                                <h3>\</h3>
+                                <p>\</p>
+                            </div>
+                            <div class="card-footer">
+                                <span>\</span>
+                                <a href="\" target="_blank" class="read-btn">Read Full &rarr;</a>
+                            </div>
+                        </div>\;
+                });
+                document.getElementById("lastUpdated").innerText = "Live Auto-Feed Active";
+            }
+        } catch (e) {
+            document.getElementById("lastUpdated").innerText = "Check WhatsApp Channel for latest alerts";
+        }
+    }
+    loadNews();
+</script>
+
+</body>
+</html>
