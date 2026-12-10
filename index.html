@@ -68,7 +68,7 @@
 <script>
     async function loadNews() {
         try {
-            const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%https://google.com%2Frss%2Fsearch%3Fq%3DKarachi%2BWest%2BOR%2BKarachi%26hl%3Den-PK%26gl%3DPK%26ceid%3DPK%3Aen");
+            const res = await fetch("https://rss2json.com.google.com%2Frss%2Fsearch%3Fq%3DKarachi%2BWest%2BOR%2BKarachi%26hl%3Den-PK%26gl%3DPK%26ceid%3DPK%3Aen");
             const data = await res.json();
             const grid = document.getElementById("newsGrid");
             if (data.status === "ok" && data.items.length > 0) {
@@ -99,3 +99,4 @@
 
 </body>
 </html>
+
