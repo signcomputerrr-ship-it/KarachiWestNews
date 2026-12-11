@@ -67,36 +67,31 @@
 
 <script>
     async function loadNews() {
-        try {
-            const res = await fetch("https://rss2json.com.google.com%2Frss%2Fsearch%3Fq%3DKarachi%2BWest%2BOR%2BKarachi%26hl%3Den-PK%26gl%3DPK%26ceid%3DPK%3Aen");
-            const data = await res.json();
-            const grid = document.getElementById("newsGrid");
-            if (data.status === "ok" && data.items.length > 0) {
-                grid.innerHTML = "";
-                data.items.slice(0, 12).forEach(item => {
-                    const date = new Date(item.pubDate).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
-                    const cleanDesc = item.description.replace(/<[^>]*>?/gm, '').substring(0, 120) + "...";
-                    grid.innerHTML += \
-                        <div class="card">
-                            <div>
-                                <h3>\</h3>
-                                <p>\</p>
-                            </div>
-                            <div class="card-footer">
-                                <span>\</span>
-                                <a href="\" target="_blank" class="read-btn">Read Full &rarr;</a>
-                            </div>
-                        </div>\;
-                });
-                document.getElementById("lastUpdated").innerText = "Live Auto-Feed Active";
-            }
-        } catch (e) {
-            document.getElementById("lastUpdated").innerText = "Check WhatsApp Channel for latest alerts";
+        const grid = document.getElementById("newsGrid");
+        const status = document.getElementById("lastUpdated");
+        const feeds = ["https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.dawn.com%2Ffeeds%2Fhome", "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.geo.tv%2Frss%2F1%2F1"];
+        for (let url of feeds) {
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.status === "ok" && data.items && data.items.length > 0) {
+                    grid.innerHTML = "";
+                    data.items.slice(0, 12).forEach(item => {
+                        const date = new Date(item.pubDate).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
+                        const cleanDesc = (item.description || "").replace(/<[^>]*>?/gm, '').substring(0, 130) + "...";
+                        grid.innerHTML += '<div class="card"><div><h3>' + item.title + '</h3><p>' + cleanDesc + '</p></div><div class="card-footer"><span>' + date + '</span><a href="' + item.link + '" target="_blank" class="read-btn">Read Full &rarr;</a></div></div>';
+                    });
+                    status.innerText = "Live Auto-Feed Active";
+                    return;
+                }
+            } catch (e) {}
         }
+        status.innerText = "Join WhatsApp Channel for Live Alerts";
     }
     loadNews();
 </script>
 
 </body>
 </html>
+
 
